@@ -1566,6 +1566,7 @@ window.addEventListener('orientationchange', function () { setTimeout(checkOrien
 
 function startGame() {
   if (!game) return;
+  if (window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count({path: 'game-start', title: 'Game start', event: true}) } catch(e) {} }
   Audio8.init(); Audio8.startMusic();
   titleScreen.style.display = 'none';
   finishScreen.style.display = 'none';
@@ -1659,5 +1660,6 @@ if (typeof Phaser !== 'undefined') {
   titleScreen.appendChild(warn);
 }
 </script>
+<script data-goatcounter="https://henderson-games.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
